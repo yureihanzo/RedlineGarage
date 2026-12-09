@@ -12,6 +12,9 @@ public class GarageDbContext : DbContext
     public DbSet<Motorcycle> Motorcycles => Set<Motorcycle>();
     public DbSet<Setting> Settings => Set<Setting>();
     public DbSet<SpecEntry> SpecEntries => Set<SpecEntry>();
+    public DbSet<Shop> Shops => Set<Shop>();
+    public DbSet<MaintenanceLog> MaintenanceLogs => Set<MaintenanceLog>();
+    public DbSet<ServiceSchedule> ServiceSchedules => Set<ServiceSchedule>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
