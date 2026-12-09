@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio cruft
+.vs/
+*.user
+*.suo
+
+# Secrets — real connection strings never get committed
+RedlineGarage.Data/appsettings.json
+
+# Rider / misc IDE
+.idea/

@@ -1,0 +1,30 @@
+﻿// GarageDbContext.cs
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using RedlineGarage.Core.Models;
+using System.Reflection.Emit;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace RedlineGarage.Data;
+
+public class GarageDbContext : DbContext
+{
+    public DbSet<Motorcycle> Motorcycles => Set<Motorcycle>();
+    public DbSet<Setting> Settings => Set<Setting>();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+    {
+        var config = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: false)
+            .Build();
+
+        options.UseSqlServer(config.GetConnectionString("Garage"));
+    }
+
+    protected override void OnModelCreating(ModelBuilder mb)
+    {
+        mb.Entity<Setting>().HasNoKey();  // simple key-value table
+        mb.Entity<Motorcycle>().ToTable("Motorcycles");
+    }
+}
