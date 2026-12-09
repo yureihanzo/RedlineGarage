@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using RedlineGarage.Data;
 
-namespace RedlineGarage.App;
+namespace RedlineGarage;
 
 public partial class MainWindow : Window
 {
@@ -13,8 +13,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         try
         {
-            using var db = new GarageDbContext();
-            db.Database.EnsureCreated(); // temporary; migrations replace this
+            using var db = new GarageDbContext();            
             var title = db.Settings
                 .FirstOrDefault(s => s.Key == "AppTitle")?.Value;
             if (!string.IsNullOrWhiteSpace(title)) AppTitle = title.ToUpper();

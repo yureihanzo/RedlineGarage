@@ -1,0 +1,60 @@
+﻿<!-- BikesView.xaml -->
+<UserControl x:Class="RedlineGarage.Views.BikesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="16">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="280"/>
+      <ColumnDefinition/>
+    </Grid.ColumnDefinitions>
+
+    <!-- bike list -->
+    <ListBox Grid.Column="0" x:Name="BikeList"
+         ItemsSource="{Binding Bikes}"
+         Background="Transparent" BorderBrush="{StaticResource EdgeLine}"
+         Foreground="{StaticResource CheckeredWhite}"
+         DisplayMemberPath="Nickname"
+         SelectionChanged="BikeList_SelectionChanged"/>
+    <Button Grid.Column="0" Content="＋ NEW BIKE" Margin="0,8,0,0"
+            VerticalAlignment="Bottom" Height="34"
+            Background="{StaticResource CorseRed}" Foreground="White"
+            BorderThickness="0" FontWeight="Bold"
+            Command="{Binding NewCommand}"/>
+
+    <!-- edit form -->
+    <ScrollViewer Grid.Column="1" Margin="16,0,0,0">
+      <StackPanel x:Name="FormPanel" DataContext="{Binding Selected}">
+        <TextBlock Text="BIKE DETAILS" FontSize="16" FontWeight="Bold"
+                   Foreground="{StaticResource CheckeredWhite}" Margin="0,0,0,12"/>
+        <TextBlock Text="Nickname"/>
+        <TextBox Text="{Binding Nickname, UpdateSourceTrigger=PropertyChanged}" MaxLength="50"/>
+        <TextBlock Text="Make"/>
+        <TextBox Text="{Binding Make, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBlock Text="Model"/>
+        <TextBox Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBlock Text="Year"/>
+        <TextBox Text="{Binding Year, UpdateSourceTrigger=LostFocus}"/>
+        <TextBlock Text="Odometer"/>
+        <TextBox Text="{Binding Odometer, UpdateSourceTrigger=LostFocus}"/>
+        <TextBlock Text="VIN"/>
+        <TextBox Text="{Binding Vin, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBlock Text="Notes"/>
+        <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"
+                 Height="80" AcceptsReturn="True" TextWrapping="Wrap"/>
+        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+          <Button Content="SAVE" Width="110" Height="34"
+                  Background="{StaticResource CorseRed}" Foreground="White"
+                  BorderThickness="0" FontWeight="Bold"
+                  Command="{Binding DataContext.SaveCommand,
+                                RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+          <Button Content="RETIRE BIKE" Width="110" Height="34" Margin="10,0,0,0"
+                  Background="{StaticResource CarbonPanel}"
+                  Foreground="{StaticResource CheckeredWhite}"
+                  BorderBrush="{StaticResource EdgeLine}"
+                  Command="{Binding DataContext.RetireCommand,
+                                RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -9,14 +9,28 @@
   <SolidColorBrush x:Key="StatusGreen" Color="#5CCD4E"/>
   <SolidColorBrush x:Key="CheckeredWhite" Color="#EDEDF2"/>
 
-  <DrawingBrush x:Key="CarbonFiber" TileMode="Tile" Viewport="0,0,16,16"
+    <DrawingBrush x:Key="CarbonFiber" TileMode="Tile" Viewport="0,0,16,16"
                 ViewportUnits="Absolute">
-    <DrawingBrush.Drawing>
-      <GeometryDrawing Brush="#131319">
-        <GeometryDrawing.Geometry>
-          <RectangleGeometry Rect="0,0,16,16"/>
-        </GeometryDrawing.Geometry>
-      </GeometryDrawing>
-    </DrawingBrush.Drawing>
-  </DrawingBrush>
+        <DrawingBrush.Drawing>
+            <GeometryDrawing Brush="#131319">
+                <GeometryDrawing.Geometry>
+                    <RectangleGeometry Rect="0,0,16,16"/>
+                </GeometryDrawing.Geometry>
+            </GeometryDrawing>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="#101017"/>
+        <Setter Property="Foreground" Value="#EDEDF2"/>
+        <Setter Property="BorderBrush" Value="#26262F"/>
+        <Setter Property="Padding" Value="6,4"/>
+        <Setter Property="Margin" Value="0,4,0,12"/>
+    </Style>
+
+    <Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#8A8A99"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Margin" Value="0,4,0,2"/>
+    </Style>
 </ResourceDictionary>

@@ -1,12 +1,11 @@
-﻿<Window x:Class="RedlineGarage.App.MainWindow"
+﻿<Window x:Class="RedlineGarage.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Redline Garage" Height="720" Width="1200"
+        xmlns:views="clr-namespace:RedlineGarage.Views"
+        Title="{Binding AppTitle, FallbackValue='Redline Garage'}"
+        Height="720" Width="1200"
         Background="{DynamicResource TrackBlack}"
-        WindowStartupLocation="CenterScreen">
-    <Window.Resources>
-        <ResourceDictionary Source="/RedlineGarage.App;component/Themes/Colors.xaml"/>
-    </Window.Resources>
+        WindowStartupLocation="CenterScreen">    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="48"/>
@@ -26,7 +25,7 @@
                            Foreground="{StaticResource CorseRed}"/>
             </StackPanel>
         </Border>
-        <ContentControl Grid.Row="1" Content="Bikes list goes here"/>
+        <views:BikesView Grid.Row="1"/>
         <Border Grid.Row="2" Background="#0E0E14"
                 BorderBrush="{StaticResource EdgeLine}" BorderThickness="0,1,0,0">
             <TextBlock Text="DB: LOCAL SQL SERVER · CONNECTED" FontSize="11"
