@@ -1,0 +1,78 @@
+﻿<UserControl x:Class="RedlineGarage.Views.SpecsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <TextBlock Grid.Row="0" Text="SPEC SHEET" FontSize="16" FontWeight="Bold"
+               Foreground="{StaticResource CheckeredWhite}" Margin="0,0,0,12"/>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+      <TextBlock Text="BIKE:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <ComboBox x:Name="BikePicker" Width="240"
+                ItemsSource="{Binding Bikes}" DisplayMemberPath="Nickname"
+                SelectionChanged="BikePicker_SelectionChanged"/>
+      <Button Content="SEED GROUPS" Width="120" Height="30" Margin="20,0,0,0"
+              Background="{StaticResource CarbonPanel}"
+              Foreground="{StaticResource CheckeredWhite}"
+              BorderBrush="{StaticResource EdgeLine}"
+              Command="{Binding SeedCommand}"/>
+    </StackPanel>
+
+    <DataGrid Grid.Row="2" x:Name="SpecsGrid" ItemsSource="{Binding SpecsView}"
+           AutoGenerateColumns="False" CanUserAddRows="False"
+           SelectionMode="Single" SelectionChanged="SpecsGrid_SelectionChanged"
+           FontSize="13"
+           Background="#101017" RowBackground="#101017"
+           AlternatingRowBackground="#16161D"
+           Foreground="#EDEDF2" BorderBrush="{StaticResource EdgeLine}"
+           GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+      <DataGrid.RowStyle>
+        <Style TargetType="DataGridRow">
+          <Setter Property="MinHeight" Value="34"/>
+        </Style>
+      </DataGrid.RowStyle>
+      <DataGrid.GroupStyle>
+        <GroupStyle>
+          <GroupStyle.HeaderTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14"
+                         Foreground="{StaticResource CorseRed}" Margin="4,6,0,2"/>
+            </DataTemplate>
+          </GroupStyle.HeaderTemplate>
+        </GroupStyle>
+      </DataGrid.GroupStyle>
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Spec" Width="220" MinWidth="180"
+            Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+            ElementStyle="{StaticResource SpecCellText}"/>
+        <DataGridTextColumn Header="Value" Width="*" MinWidth="260"
+            Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
+            ElementStyle="{StaticResource SpecCellText}"/>
+        <DataGridTextColumn Header="Category" Width="140" MinWidth="110"
+            Binding="{Binding Category, UpdateSourceTrigger=PropertyChanged}"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
+      <Button Content="＋ ADD SPEC" Width="110" Height="32" Margin="0,0,10,0"
+              Background="{StaticResource CorseRed}" Foreground="White"
+              BorderThickness="0" FontWeight="Bold"
+              Command="{Binding AddCommand}"/>
+      <Button Content="SAVE ALL" Width="110" Height="32" Margin="0,0,10,0"
+              Background="{StaticResource BorgGreen}" Foreground="White"
+              BorderThickness="0" FontWeight="Bold"
+              Command="{Binding SaveCommand}"/>
+      <Button Content="DELETE SELECTED" Width="140" Height="32"
+              Background="{StaticResource CarbonPanel}"
+              Foreground="{StaticResource CheckeredWhite}"
+              BorderBrush="{StaticResource EdgeLine}"
+              Command="{Binding DeleteCommand}"/>
+    </StackPanel>
+  </Grid>
+</UserControl>
