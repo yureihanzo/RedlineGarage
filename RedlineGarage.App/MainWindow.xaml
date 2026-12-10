@@ -23,7 +23,7 @@
                 <TextBlock Text="{Binding AppTitle, FallbackValue='SIMS CORSE'}"
                            FontSize="18" FontWeight="Bold"
                            Foreground="{StaticResource CheckeredWhite}"/>
-                <TextBlock Text="  v0.6.0" FontSize="12" VerticalAlignment="Bottom"
+                <TextBlock Text="  v0.7.0" FontSize="12" VerticalAlignment="Bottom"
                            Foreground="{StaticResource CorseRed}"/>
             </StackPanel>
         </Border>
@@ -35,6 +35,9 @@
             <TabItem Header="SPEC SHEET">
                 <views:SpecsView/>
             </TabItem>
+            <TabItem Header="DIAGRAM">
+                <views:DiagramView/>
+            </TabItem>            
             <TabItem Header="MAINTENANCE">
                 <views:MaintenanceView/>
             </TabItem>
@@ -46,6 +49,9 @@
             </TabItem>
             <TabItem Header="PROJECTS">
                 <views:ProjectsView/>
+            </TabItem>
+            <TabItem Header="LINKS">
+                <views:LinksView/>
             </TabItem>
         </TabControl>
         <Border Grid.Row="2" Background="#0E0E14"

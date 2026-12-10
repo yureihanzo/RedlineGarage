@@ -22,6 +22,37 @@ namespace RedlineGarage.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("RedlineGarage.Core.Models.DiagramCallout", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Direction")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("MotorcycleId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SpecEntryId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("X")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Y")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SpecEntryId");
+
+                    b.ToTable("DiagramCallouts");
+                });
+
             modelBuilder.Entity("RedlineGarage.Core.Models.MaintenanceLog", b =>
                 {
                     b.Property<int>("Id")
@@ -376,6 +407,45 @@ namespace RedlineGarage.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("StorageLocations");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.WebLink", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("WebLinks");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.DiagramCallout", b =>
+                {
+                    b.HasOne("RedlineGarage.Core.Models.SpecEntry", "SpecEntry")
+                        .WithMany()
+                        .HasForeignKey("SpecEntryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SpecEntry");
                 });
 
             modelBuilder.Entity("RedlineGarage.Core.Models.Part", b =>

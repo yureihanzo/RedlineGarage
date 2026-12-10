@@ -1,0 +1,124 @@
+﻿<UserControl x:Class="RedlineGarage.Views.DiagramView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition/>
+    </Grid.RowDefinitions>
+
+    <!-- row 0: bike picker + status -->
+    <Grid Grid.Row="0" Margin="0,0,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" Orientation="Horizontal">
+        <TextBlock Text="BIKE:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <ComboBox x:Name="BikePicker" Width="240"
+                  ItemsSource="{Binding Bikes}" DisplayMemberPath="Nickname"
+                  SelectionChanged="BikePicker_SelectionChanged"/>
+      </StackPanel>
+      <Button Grid.Column="1" Content="BROWSE PHOTO…" Width="140" Height="30" Margin="20,0,0,0"
+              Background="{StaticResource CarbonPanel}"
+              Foreground="{StaticResource CheckeredWhite}"
+              BorderBrush="{StaticResource EdgeLine}" FontWeight="Bold"
+              Click="BrowsePhoto_Click"/>
+      <TextBlock Grid.Column="2" Text="{Binding StatusMessage}" FontSize="12"
+                 Foreground="{StaticResource CheckeredWhite}"
+                 VerticalAlignment="Center" Margin="20,0,0,0" TextWrapping="Wrap"/>
+    </Grid>
+
+    <!-- row 1: diagram + controls -->
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="3*"/>
+        <ColumnDefinition Width="16"/>
+        <ColumnDefinition Width="260"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- left: the diagram surface -->
+      <!-- left: the diagram surface -->
+      <Border Grid.Column="0" Background="{StaticResource CarbonPanel}"
+              BorderBrush="{StaticResource EdgeLine}" BorderThickness="1" CornerRadius="6">
+        <Canvas x:Name="DiagramSurface" ClipToBounds="True"
+                MouseLeftButtonDown="DiagramSurface_MouseLeftButtonDown"
+                MouseRightButtonDown="DiagramSurface_MouseRightButtonDown">
+        </Canvas>
+      </Border>
+
+      <!-- right: pin controls -->
+      <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <TextBlock Text="SPEC TO PIN" FontWeight="Bold" Margin="0,0,0,6"/>
+          <ComboBox x:Name="SpecPicker" ItemsSource="{Binding Specs}"
+                    DisplayMemberPath="Name"
+                    SelectedItem="{Binding SelectedSpec}"/>
+          <Button x:Name="PinModeToggle" Content="PIN MODE: OFF" Height="36" Margin="0,12,0,0"
+                  Background="{StaticResource CarbonPanel}"
+                  Foreground="{StaticResource CheckeredWhite}"
+                  BorderBrush="{StaticResource EdgeLine}" FontWeight="Bold"
+                  Click="PinModeToggle_Click"/>
+          <TextBlock Text="(PIN MODE ON = next click on the bike drops a pin at the clicked spot.)"
+                     FontSize="11" Foreground="#8A8A99" TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+          <TextBlock Text="LABEL PLACEMENT" FontWeight="Bold" Margin="0,16,0,6"/>
+          <UniformGrid Columns="2">
+            <Button Content="POINT RIGHT" Height="28" Margin="0,0,6,6"
+                    Background="{StaticResource CarbonPanel}"
+                    Foreground="{StaticResource CheckeredWhite}"
+                    BorderBrush="{StaticResource EdgeLine}"
+                    Click="DirectionButton_Click" Tag="Right"/>
+            <Button Content="POINT LEFT" Height="28" Margin="0,0,0,6"
+                    Background="{StaticResource CarbonPanel}"
+                    Foreground="{StaticResource CheckeredWhite}"
+                    BorderBrush="{StaticResource EdgeLine}"
+                    Click="DirectionButton_Click" Tag="Left"/>
+            <Button Content="POINT UP" Height="28" Margin="0,0,6,0"
+                    Background="{StaticResource CarbonPanel}"
+                    Foreground="{StaticResource CheckeredWhite}"
+                    BorderBrush="{StaticResource EdgeLine}"
+                    Click="DirectionButton_Click" Tag="Top"/>
+            <Button Content="POINT DOWN" Height="28"
+                    Background="{StaticResource CarbonPanel}"
+                    Foreground="{StaticResource CheckeredWhite}"
+                    BorderBrush="{StaticResource EdgeLine}"
+                    Click="DirectionButton_Click" Tag="Bottom"/>
+          </UniformGrid>
+          <TextBlock Text="(Applies to the SELECTED pin.)" FontSize="11"
+                     Foreground="#8A8A99" Margin="0,4,0,0"/>
+
+          <Button Content="DELETE PIN" Height="34" Margin="0,16,0,0"
+                  Background="{StaticResource CarbonPanel}"
+                  Foreground="{StaticResource CorseRed}"
+                  BorderBrush="{StaticResource EdgeLine}" FontWeight="Bold"
+                  Command="{Binding DeletePinCommand}"/>
+
+          <TextBlock Text="PINNED SPECS" FontWeight="Bold" Margin="0,16,0,6"/>
+          <ListBox x:Name="PinsList" ItemsSource="{Binding Pins}" MinHeight="100"
+                   Background="#101017" BorderBrush="{StaticResource EdgeLine}"
+                   Foreground="{StaticResource CheckeredWhite}"
+                   SelectionChanged="PinsList_SelectionChanged">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Margin="0,2">
+                  <TextBlock Text="{Binding Label}" FontSize="12" TextWrapping="Wrap"
+                             Foreground="{StaticResource CheckeredWhite}"/>
+                  <TextBlock FontSize="11" Foreground="#8A8A99">
+                    <TextBlock.Text>
+                      <MultiBinding StringFormat="{}{0:0.#}% across · {1:0.#}% down">
+                        <Binding Path="X"/>
+                        <Binding Path="Y"/>
+                      </MultiBinding>
+                    </TextBlock.Text>
+                  </TextBlock>
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>

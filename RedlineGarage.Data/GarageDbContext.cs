@@ -20,6 +20,8 @@ public class GarageDbContext : DbContext
     public DbSet<PartUsage> PartUsages => Set<PartUsage>();
     public DbSet<Project> Projects => Set<Project>();
     public DbSet<ProjectTask> ProjectTasks => Set<ProjectTask>();
+    public DbSet<DiagramCallout> DiagramCallouts => Set<DiagramCallout>();
+    public DbSet<WebLink> WebLinks => Set<WebLink>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {

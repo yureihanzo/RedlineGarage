@@ -61,5 +61,34 @@
         <Setter Property="Foreground" Value="#8A8A99"/>
         <Setter Property="Background" Value="#101017"/>
         <Setter Property="Padding" Value="14,6"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="BorderThickness" Value="0,3,0,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border Name="TabBorder" Padding="{TemplateBinding Padding}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        BorderBrush="Transparent"
+                        Background="{TemplateBinding Background}">
+                        <ContentPresenter ContentSource="Header"
+                                     VerticalAlignment="Center"
+                                     HorizontalAlignment="Center"
+                                     RecognizesAccessKey="True"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="TabBorder" Property="BorderBrush"
+                                Value="{StaticResource CorseRed}"/>
+                            <Setter TargetName="TabBorder" Property="Background"
+                                Value="#16161D"/>
+                            <Setter Property="Foreground" Value="#EDEDF2"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="#EDEDF2"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 </ResourceDictionary>
