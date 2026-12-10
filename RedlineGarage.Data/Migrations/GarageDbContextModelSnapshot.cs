@@ -117,6 +117,78 @@ namespace RedlineGarage.Data.Migrations
                     b.ToTable("Motorcycles", (string)null);
                 });
 
+            modelBuilder.Entity("RedlineGarage.Core.Models.Part", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("LocationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MinimumQuantity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PartNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("QuantityOnHand")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("UnitCost")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocationId");
+
+                    b.ToTable("Parts");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.PartUsage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateUsed")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("MaintenanceLogId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MotorcycleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("QuantityUsed")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PartId");
+
+                    b.ToTable("PartUsages");
+                });
+
             modelBuilder.Entity("RedlineGarage.Core.Models.ServiceSchedule", b =>
                 {
                     b.Property<int>("Id")
@@ -208,6 +280,57 @@ namespace RedlineGarage.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("SpecEntries");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.StorageLocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Bin")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Box")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Cabinet")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Shelf")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("StorageLocations");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.Part", b =>
+                {
+                    b.HasOne("RedlineGarage.Core.Models.StorageLocation", "Location")
+                        .WithMany()
+                        .HasForeignKey("LocationId");
+
+                    b.Navigation("Location");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.PartUsage", b =>
+                {
+                    b.HasOne("RedlineGarage.Core.Models.Part", "Part")
+                        .WithMany("Usages")
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Part");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.Part", b =>
+                {
+                    b.Navigation("Usages");
                 });
 #pragma warning restore 612, 618
         }

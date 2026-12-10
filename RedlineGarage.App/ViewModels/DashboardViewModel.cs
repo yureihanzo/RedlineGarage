@@ -99,6 +99,21 @@ public class DashboardViewModel : INotifyPropertyChanged
         // bikes with no schedules at all get a nudge, not a blank screen
         if (Tiles.Count == 0)
             Suggestions.Add("No schedules yet — add them on the MAINTENANCE tab, or click SUGGEST below.");
+
+        // low-stock tiles (fleet-wide, not per-bike)
+        using var lowDb = new GarageDbContext();
+        foreach (var part in lowDb.Parts.Include(p => p.Location)
+                         .Where(p => p.QuantityOnHand < p.MinimumQuantity).ToList())
+        {
+            Tiles.Add(new ScheduleTile
+            {
+                Schedule = new ServiceSchedule { TaskName = $"PART LOW: {part.Name}" },
+                Result = new ServiceStatusResult(
+                    ServiceStatus.Overdue,
+                    $"{part.MinimumQuantity - part.QuantityOnHand} below minimum · {part.Location?.Breadcrumb}",
+                    null)
+            });
+        }
     }
 
     // YOUR FEATURE: derive schedule candidates from logged task names

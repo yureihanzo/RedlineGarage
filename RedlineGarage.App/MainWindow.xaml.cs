@@ -26,17 +26,12 @@ public partial class MainWindow : Window
 
     private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (sender is TabControl tc && tc.SelectedItem is TabItem tab)
+        if (e.Source is TabControl tc && tc.SelectedItem is TabItem tab)
         {
-            System.Diagnostics.Debug.WriteLine($"TAB SWITCH -> header: {tab.Header}, content type: {tab.Content?.GetType().Name ?? "NULL"}");
             if (tab.Content is IRefreshable r)
             {
-                System.Diagnostics.Debug.WriteLine($"   -> refreshing {tab.Header}");
+                System.Diagnostics.Debug.WriteLine($"refreshing {tab.Header}");
                 r.Refresh();
-            }
-            else
-            {
-                System.Diagnostics.Debug.WriteLine($"   -> {tab.Header} does NOT implement IRefreshable");
             }
         }
     }
