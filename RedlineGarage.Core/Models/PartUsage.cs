@@ -1,5 +1,4 @@
-﻿// PartUsage.cs — the ledger: every stock change leaves a row here
-namespace RedlineGarage.Core.Models;
+﻿namespace RedlineGarage.Core.Models;
 
 public class PartUsage
 {
@@ -7,9 +6,11 @@ public class PartUsage
     public int PartId { get; set; }
     public int? MotorcycleId { get; set; }
     public int? MaintenanceLogId { get; set; }   // set when consumed doing maintenance
+    public int? ProjectId { get; set; }         // set when booked against a project (NEW)
     public int QuantityUsed { get; set; }        // negative = removal, positive = restock
     public DateTime DateUsed { get; set; } = DateTime.Today;
     public string? Notes { get; set; }
 
     public Part Part { get; set; } = null!;
+    public Project? Project { get; set; }
 }

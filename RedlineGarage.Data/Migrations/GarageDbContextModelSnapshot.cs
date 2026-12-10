@@ -179,6 +179,9 @@ namespace RedlineGarage.Data.Migrations
                     b.Property<int>("PartId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
                     b.Property<int>("QuantityUsed")
                         .HasColumnType("int");
 
@@ -186,7 +189,74 @@ namespace RedlineGarage.Data.Migrations
 
                     b.HasIndex("PartId");
 
+                    b.HasIndex("ProjectId");
+
                     b.ToTable("PartUsages");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.Project", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("Budget")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("MotorcycleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("StartedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("TargetDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MotorcycleId");
+
+                    b.ToTable("Projects");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.ProjectTask", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("DueDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsComplete")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectId");
+
+                    b.ToTable("ProjectTasks");
                 });
 
             modelBuilder.Entity("RedlineGarage.Core.Models.ServiceSchedule", b =>
@@ -325,11 +395,46 @@ namespace RedlineGarage.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("RedlineGarage.Core.Models.Project", "Project")
+                        .WithMany("Usages")
+                        .HasForeignKey("ProjectId");
+
                     b.Navigation("Part");
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.Project", b =>
+                {
+                    b.HasOne("RedlineGarage.Core.Models.Motorcycle", "Motorcycle")
+                        .WithMany()
+                        .HasForeignKey("MotorcycleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Motorcycle");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.ProjectTask", b =>
+                {
+                    b.HasOne("RedlineGarage.Core.Models.Project", "Project")
+                        .WithMany("Tasks")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
                 });
 
             modelBuilder.Entity("RedlineGarage.Core.Models.Part", b =>
                 {
+                    b.Navigation("Usages");
+                });
+
+            modelBuilder.Entity("RedlineGarage.Core.Models.Project", b =>
+                {
+                    b.Navigation("Tasks");
+
                     b.Navigation("Usages");
                 });
 #pragma warning restore 612, 618

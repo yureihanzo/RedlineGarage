@@ -1,0 +1,219 @@
+﻿<UserControl x:Class="RedlineGarage.Views.ProjectsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition/>
+    </Grid.RowDefinitions>
+
+    <!-- row 0: bike picker + status message -->
+    <Grid Grid.Row="0" Margin="0,0,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" Orientation="Horizontal">
+        <TextBlock Text="BIKE:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <ComboBox x:Name="BikePicker" Width="240"
+                  ItemsSource="{Binding Bikes}" DisplayMemberPath="Nickname"
+                  SelectionChanged="BikePicker_SelectionChanged"/>
+      </StackPanel>
+      <Button Grid.Column="1" Content="＋ NEW PROJECT" Width="140" Height="30" Margin="20,0,0,0"
+              Background="{StaticResource CorseRed}" Foreground="White"
+              BorderThickness="0" FontWeight="Bold"
+              Command="{Binding NewProjectCommand}"/>
+      <TextBlock Grid.Column="2" Text="{Binding StatusMessage}" FontSize="12"
+                 Foreground="{StaticResource CheckeredWhite}"
+                 VerticalAlignment="Center" Margin="20,0,0,0" TextWrapping="Wrap"/>
+    </Grid>
+
+    <!-- row 1: master-detail -->
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="280"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- left: project list -->
+      <Grid Grid.Column="0" Margin="0,0,16,0">
+        <Grid.RowDefinitions>
+          <RowDefinition/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ListBox Grid.Row="0" x:Name="ProjectList"
+                 Background="#101017" BorderBrush="{StaticResource EdgeLine}"
+                 Foreground="{StaticResource CheckeredWhite}"
+                 SelectionChanged="ProjectList_SelectionChanged">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Margin="0,4">
+                <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13"
+                           Foreground="{StaticResource CheckeredWhite}" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding Status}" FontSize="11" Foreground="#8A8A99"/>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <Button Grid.Row="1" Content="DELETE PROJECT" Height="32" Margin="0,10,0,0"
+                Background="{StaticResource CarbonPanel}"
+                Foreground="{StaticResource CorseRed}"
+                BorderBrush="{StaticResource EdgeLine}" FontWeight="Bold"
+                Command="{Binding DeleteProjectCommand}"/>
+      </Grid>
+
+      <!-- right: scrollable detail -->
+      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel DataContext="{Binding SelectedProject}">
+          <Border Background="{StaticResource CarbonPanel}"
+                  BorderBrush="{StaticResource EdgeLine}" BorderThickness="1"
+                  CornerRadius="6" Padding="12" Margin="0,0,0,12">
+            <StackPanel>
+              <TextBlock Text="PROJECT DETAILS" FontWeight="Bold" Margin="0,0,0,8"/>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="2*"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                  <TextBlock Text="TITLE *"/>
+                  <TextBox Text="{Binding Title, UpdateSourceTrigger=LostFocus}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                  <TextBlock Text="STATUS"/>
+                  <ComboBox ItemsSource="{Binding DataContext.StatusOptions,
+                              RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            SelectedItem="{Binding Status}"
+                            SelectedIndex="0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="BUDGET"/>
+                  <TextBox Text="{Binding Budget, UpdateSourceTrigger=LostFocus}"/>
+                </StackPanel>
+              </Grid>
+              <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                  <TextBlock Text="STARTED"/>
+                  <DatePicker SelectedDate="{Binding StartedDate}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                  <TextBlock Text="TARGET"/>
+                  <DatePicker SelectedDate="{Binding TargetDate}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="NOTES"/>
+                  <TextBox Text="{Binding Notes, UpdateSourceTrigger=LostFocus}" Height="40"
+                           AcceptsReturn="True" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Grid>
+              <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                <Button Content="SAVE PROJECT" Width="120" Height="32"
+                        Background="{StaticResource BorgGreen}" Foreground="White"
+                        BorderThickness="0" FontWeight="Bold"
+                        Command="{Binding DataContext.SaveProjectCommand,
+                            RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                <!-- cost roll-up reads from the VM, not SelectedProject -->
+                <TextBlock Text="SPENT:" VerticalAlignment="Center" Margin="24,0,6,0"
+                           Foreground="#8A8A99" FontSize="12"/>
+                <TextBlock Text="{Binding DataContext.SpentSoFar, StringFormat=C,
+                            RelativeSource={RelativeSource AncestorType=UserControl}}"
+                           VerticalAlignment="Center" FontWeight="Bold"
+                           Foreground="{StaticResource CorseRed}"/>
+                <TextBlock Text="REMAINING:" VerticalAlignment="Center" Margin="18,0,6,0"
+                           Foreground="#8A8A99" FontSize="12"/>
+                <TextBlock Text="{Binding DataContext.BudgetRemaining, StringFormat=C,
+                            RelativeSource={RelativeSource AncestorType=UserControl}}"
+                           VerticalAlignment="Center" FontWeight="Bold"
+                           Foreground="{StaticResource StatusGreen}"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <!-- tasks -->
+          <TextBlock Text="TASK CHECKLIST" FontWeight="Bold" Margin="0,4,0,6"/>
+          <DataGrid x:Name="TasksGrid"
+                    ItemsSource="{Binding DataContext.Tasks,
+                        RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    AutoGenerateColumns="False" CanUserAddRows="False"
+                    FontSize="13" MinHeight="120" MaxHeight="220"
+                    Background="#101017" RowBackground="#101017"
+                    AlternatingRowBackground="#16161D"
+                    Foreground="#EDEDF2" BorderBrush="{StaticResource EdgeLine}"
+                    GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+            <DataGrid.Columns>
+              <DataGridCheckBoxColumn Header="Done" Width="50"
+                  Binding="{Binding IsComplete, UpdateSourceTrigger=PropertyChanged}"/>
+              <DataGridTextColumn Header="Task" Width="*"
+                  Binding="{Binding Title, UpdateSourceTrigger=LostFocus}"/>
+              <DataGridTextColumn Header="Due" Width="110"
+                  Binding="{Binding DueDate, StringFormat=d, UpdateSourceTrigger=LostFocus}"/>
+            </DataGrid.Columns>
+          </DataGrid>
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,16">
+            <Button Content="＋ ADD TASK" Width="100" Height="30" Margin="0,0,10,0"
+                    Background="{StaticResource CorseRed}" Foreground="White"
+                    BorderThickness="0" FontWeight="Bold"
+                    Command="{Binding DataContext.AddTaskCommand,
+                        RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+            <Button Content="SAVE TASKS" Width="100" Height="30"
+                    Background="{StaticResource BorgGreen}" Foreground="White"
+                    BorderThickness="0" FontWeight="Bold"
+                    Command="{Binding DataContext.SaveTasksCommand,
+                        RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+          </StackPanel>
+
+          <!-- parts booking -->
+          <TextBlock Text="PARTS USED ON THIS PROJECT" FontWeight="Bold" Margin="0,0,0,6"/>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <ComboBox x:Name="PartPicker" Width="260"
+                      ItemsSource="{Binding DataContext.Parts,
+                          RelativeSource={RelativeSource AncestorType=UserControl}}"
+                      SelectedItem="{Binding DataContext.SelectedPart,
+                          RelativeSource={RelativeSource AncestorType=UserControl}}"
+                      DisplayMemberPath="Name"/>
+            <TextBox x:Name="QtyBox" Width="60" Margin="10,0,0,0"
+                     Text="{Binding DataContext.BookingQuantity,
+                         RelativeSource={RelativeSource AncestorType=UserControl},
+                         UpdateSourceTrigger=LostFocus}"/>
+            <Button Content="BOOK TO PROJECT" Width="140" Height="30" Margin="10,0,0,0"
+                    Background="{StaticResource CorseRed}" Foreground="White"
+                    BorderThickness="0" FontWeight="Bold"
+                    Command="{Binding DataContext.BookPartCommand,
+                        RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+            <Button Content="RETURN TO STOCK" Width="140" Height="30" Margin="10,0,0,0"
+                    Background="{StaticResource BorgGreen}" Foreground="White"
+                    BorderThickness="0" FontWeight="Bold"
+                    Command="{Binding DataContext.ReturnPartCommand,
+                        RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+          </StackPanel>
+          <DataGrid ItemsSource="{Binding DataContext.Usages,
+                        RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                    FontSize="13" MinHeight="100" MaxHeight="200"
+                    Background="#101017" RowBackground="#101017"
+                    AlternatingRowBackground="#16161D"
+                    Foreground="#EDEDF2" BorderBrush="{StaticResource EdgeLine}"
+                    GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Date" Width="90"
+                  Binding="{Binding DateUsed, StringFormat=d}"/>
+              <DataGridTextColumn Header="Part" Width="200"
+                  Binding="{Binding Part.Name}"/>
+              <DataGridTextColumn Header="Qty" Width="60"
+                  Binding="{Binding QuantityUsed}"/>
+              <DataGridTextColumn Header="Notes" Width="*"
+                  Binding="{Binding Notes}"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>

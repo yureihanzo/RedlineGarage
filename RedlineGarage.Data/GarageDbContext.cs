@@ -18,6 +18,8 @@ public class GarageDbContext : DbContext
     public DbSet<StorageLocation> StorageLocations => Set<StorageLocation>();
     public DbSet<Part> Parts => Set<Part>();
     public DbSet<PartUsage> PartUsages => Set<PartUsage>();
+    public DbSet<Project> Projects => Set<Project>();
+    public DbSet<ProjectTask> ProjectTasks => Set<ProjectTask>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
