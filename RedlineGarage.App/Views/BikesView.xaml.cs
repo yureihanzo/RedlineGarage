@@ -5,7 +5,7 @@ using System.Windows.Controls;
 
 namespace RedlineGarage.Views;
 
-public partial class BikesView : UserControl
+public partial class BikesView : UserControl, IRefreshable
 {
     private readonly BikeListViewModel _vm = new();
 
@@ -33,4 +33,6 @@ public partial class BikesView : UserControl
             FormPanel.DataContext = bike;
         }
     }
+
+    public void Refresh() => _vm.ReloadList();
 }

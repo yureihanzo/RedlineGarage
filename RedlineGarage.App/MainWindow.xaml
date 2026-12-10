@@ -23,11 +23,12 @@
                 <TextBlock Text="{Binding AppTitle, FallbackValue='SIMS CORSE'}"
                            FontSize="18" FontWeight="Bold"
                            Foreground="{StaticResource CheckeredWhite}"/>
-                <TextBlock Text="  v0.3.0" FontSize="12" VerticalAlignment="Bottom"
+                <TextBlock Text="  v0.4.0" FontSize="12" VerticalAlignment="Bottom"
                            Foreground="{StaticResource CorseRed}"/>
             </StackPanel>
         </Border>
-        <TabControl Grid.Row="1" Background="Transparent" BorderBrush="{StaticResource EdgeLine}">
+        <TabControl Grid.Row="1" Background="Transparent" BorderBrush="{StaticResource EdgeLine}"
+            SelectionChanged="TabControl_SelectionChanged">
             <TabItem Header="BIKES">
                 <views:BikesView/>
             </TabItem>
@@ -36,6 +37,9 @@
             </TabItem>
             <TabItem Header="MAINTENANCE">
                 <views:MaintenanceView/>
+            </TabItem>
+            <TabItem Header="DASHBOARD">
+                <views:DashboardView/>
             </TabItem>
         </TabControl>
         <Border Grid.Row="2" Background="#0E0E14"

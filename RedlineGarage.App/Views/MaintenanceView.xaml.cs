@@ -6,7 +6,7 @@ using RedlineGarage.ViewModels;
 
 namespace RedlineGarage.Views;
 
-public partial class MaintenanceView : UserControl
+public partial class MaintenanceView : UserControl, IRefreshable
 {
     private readonly MaintenanceViewModel _vm = new();
 
@@ -20,5 +20,10 @@ public partial class MaintenanceView : UserControl
     {
         if (BikePicker.SelectedItem is Motorcycle bike)
             _vm.SelectBike(bike);
+    }
+
+    public void Refresh()
+    {
+        if (BikePicker.SelectedItem is Motorcycle bike) _vm.SelectBike(bike);
     }
 }

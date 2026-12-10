@@ -21,10 +21,10 @@ public class BikeListViewModel
         SaveCommand = new RelayCommand(Save);
         NewCommand = new RelayCommand(New);
         RetireCommand = new RelayCommand(Retire);
-        Load();
+        ReloadList();
     }
 
-    private void Load()
+    public void ReloadList()
     {
         Bikes.Clear();
         using var db = new GarageDbContext();
@@ -40,7 +40,7 @@ public class BikeListViewModel
         else
             db.Motorcycles.Update(Selected);
         db.SaveChanges();
-        Load();
+        ReloadList();
     }
 
     private void New()
@@ -55,7 +55,7 @@ public class BikeListViewModel
         using var db = new GarageDbContext();
         var bike = db.Motorcycles.Find(Selected.Id);
         if (bike != null) { bike.IsActive = false; db.SaveChanges(); }
-        Load();
+        ReloadList();
     }
 
     // refreshes the form when Selected is swapped in code

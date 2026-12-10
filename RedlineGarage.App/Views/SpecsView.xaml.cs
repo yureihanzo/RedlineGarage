@@ -5,7 +5,7 @@ using RedlineGarage.ViewModels;
 
 namespace RedlineGarage.Views;
 
-public partial class SpecsView : UserControl
+public partial class SpecsView : UserControl, IRefreshable
 {
     private readonly SpecsViewModel _vm = new();
 
@@ -37,5 +37,10 @@ public partial class SpecsView : UserControl
     private void SpecsGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         _vm.SelectedSpec = SpecsGrid.SelectedItem as SpecEntry;
+    }
+
+    public void Refresh()
+    {
+        if (BikePicker.SelectedItem is Motorcycle bike) _vm.SelectBike(bike);
     }
 }
