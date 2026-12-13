@@ -47,6 +47,11 @@
                            TextWrapping="Wrap"/>
                 <TextBlock Text="{Binding Result.LastDone, StringFormat='last: {0:d}', FallbackValue=''}"
                            FontSize="11" Foreground="{StaticResource CheckeredWhite}"/>
+                <Button Content="MARK DONE" Width="100" Height="26" Margin="0,8,0,0"
+                            HorizontalAlignment="Left"
+                            Background="{StaticResource BorgGreen}" Foreground="White"
+                            BorderThickness="0" FontWeight="Bold"
+                            Click="MarkDone_Click"/>
               </StackPanel>
             </Border>
           </DataTemplate>

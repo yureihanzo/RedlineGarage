@@ -45,7 +45,7 @@ public class DashboardViewModel : INotifyPropertyChanged
     public ObservableCollection<Motorcycle> Bikes { get; } = new();
     public ObservableCollection<ScheduleTile> Tiles { get; } = new();
     public ObservableCollection<string> Suggestions { get; } = new();
-
+    public Motorcycle? Bike => SelectedBike;
     private Motorcycle? _selectedBike;
     public Motorcycle? SelectedBike
     {

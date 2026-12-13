@@ -1,147 +1,336 @@
 ﻿<UserControl x:Class="RedlineGarage.Views.MaintenanceView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <Grid Margin="16">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto"/>
-      <RowDefinition Height="Auto"/>
-      <RowDefinition Height="Auto"/>
-      <RowDefinition/>
-    </Grid.RowDefinitions>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Grid Margin="16">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
 
-    <!-- row 0: bike picker -->
-    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
-      <TextBlock Text="BIKE:" VerticalAlignment="Center" Margin="0,0,8,0"/>
-      <ComboBox x:Name="BikePicker" Width="240"
-                ItemsSource="{Binding Bikes}" DisplayMemberPath="Nickname"
-                SelectionChanged="BikePicker_SelectionChanged"/>
-    </StackPanel>
-
-    <!-- row 1: new entry form -->
-    <Border Grid.Row="1" Background="{StaticResource CarbonPanel}"
-            BorderBrush="{StaticResource EdgeLine}" BorderThickness="1"
-            CornerRadius="6" Padding="12" Margin="0,0,0,12">
-      <Grid>
+      <!-- row 0: bike picker + status -->
+      <Grid Grid.Row="0" Margin="0,0,0,10">
         <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*"/>
-          <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto"/>
-          <RowDefinition Height="Auto"/>
-          <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-
-        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,0">
-          <TextBlock Text="DATE"/>
-          <DatePicker SelectedDate="{Binding CurrentEntry.Date}"/>
-          <TextBlock Text="ODOMETER"/>
-          <TextBox Text="{Binding CurrentEntry.Odometer, UpdateSourceTrigger=LostFocus}"/>
-          <TextBlock Text="TASK *"/>
-          <TextBox Text="{Binding CurrentEntry.TaskName, UpdateSourceTrigger=LostFocus}"/>
+        <StackPanel Grid.Column="0" Orientation="Horizontal">
+          <TextBlock Text="BIKE:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <ComboBox x:Name="BikePicker" Width="240"
+                    ItemsSource="{Binding Bikes}" DisplayMemberPath="Nickname"
+                    SelectionChanged="BikePicker_SelectionChanged"/>
         </StackPanel>
-
-        <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,12,0">
-          <TextBlock Text="WORK PERFORMED BY"/>
-          <ComboBox ItemsSource="{Binding WhoOptions}"
-                    SelectedItem="{Binding CurrentEntry.WorkPerformedBy}"/>
-          <TextBlock Text="SHOP (if taken in)"/>
-          <ComboBox ItemsSource="{Binding Shops}" DisplayMemberPath="Name"
-                    SelectedValuePath="Id"
-                    SelectedValue="{Binding CurrentEntry.ShopId}"/>
-          <TextBlock Text="COST"/>
-          <TextBox Text="{Binding CurrentEntry.Cost, UpdateSourceTrigger=LostFocus}"/>
-        </StackPanel>
-
-        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
-          <TextBlock Text="DESCRIPTION"/>
-          <TextBox Text="{Binding CurrentEntry.Description, UpdateSourceTrigger=LostFocus}"/>
-        </StackPanel>
-
-        <StackPanel Grid.Row="1" Grid.Column="1">
-          <TextBlock Text="NOTES"/>
-          <TextBox Text="{Binding CurrentEntry.Notes, UpdateSourceTrigger=LostFocus}"/>
-          <TextBlock Text="HOURS SPENT"/>
-          <TextBox Text="{Binding CurrentEntry.HoursSpent, UpdateSourceTrigger=LostFocus}"/>
-        </StackPanel>
-
-        <Button Grid.Row="2" Grid.Column="2" Content="LOG IT" Width="110" Height="34"
-                VerticalAlignment="Bottom"
-                Background="{StaticResource CorseRed}" Foreground="White"
-                BorderThickness="0" FontWeight="Bold"
-                Command="{Binding AddEntryCommand}"/>
+        <TextBlock Grid.Column="1" Text="{Binding StatusMessage}" FontSize="12"
+                   Foreground="{StaticResource CheckeredWhite}"
+                   VerticalAlignment="Center" Margin="20,0,0,0" TextWrapping="Wrap"/>
       </Grid>
-    </Border>
 
-    <!-- row 2: two panes -->
-    <Grid Grid.Row="3">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="3*"/>
-        <ColumnDefinition Width="10"/>
-        <ColumnDefinition Width="2*"/>
-      </Grid.ColumnDefinitions>
+      <!-- row 1: entry form -->
+      <Border Grid.Row="1" Background="{StaticResource CarbonPanel}"
+              BorderBrush="{StaticResource EdgeLine}" BorderThickness="1"
+              CornerRadius="6" Padding="12" Margin="0,0,0,12">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="{Binding IsEditing, Converter={StaticResource EditingToHeader}}" FontSize="16" FontWeight="Bold"
+                       Foreground="{StaticResource CheckeredWhite}"/>
+          </StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-      <!-- history -->
-      <DataGrid Grid.Column="0" ItemsSource="{Binding Logs}"
-                AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
-                FontSize="13" MinHeight="240"
-                Background="#101017" RowBackground="#101017"
-                AlternatingRowBackground="#16161D"
-                Foreground="#EDEDF2" BorderBrush="{StaticResource EdgeLine}"
-                GridLinesVisibility="Horizontal" HeadersVisibility="Column">
-        <DataGrid.Columns>
-          <DataGridTextColumn Header="Date" Width="90"
-              Binding="{Binding Date, StringFormat=d}"/>
-          <DataGridTextColumn Header="Odo" Width="70"
-              Binding="{Binding Odometer}"/>
-          <DataGridTextColumn Header="Task" Width="160"
-              Binding="{Binding TaskName}"/>
-          <DataGridTextColumn Header="By" Width="60"
-              Binding="{Binding WorkPerformedBy}"/>
-          <DataGridTextColumn Header="Cost" Width="80"
-              Binding="{Binding Cost, StringFormat=C}"/>
-          <DataGridTextColumn Header="Description" Width="*"
-              Binding="{Binding Description}"/>
-        </DataGrid.Columns>
-      </DataGrid>
+            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,0">
+              <TextBlock Text="DATE"/>
+              <DatePicker SelectedDate="{Binding NewEntry.Date}"/>
+              <TextBlock Text="ODOMETER"/>
+              <TextBox Text="{Binding NewEntry.Odometer, UpdateSourceTrigger=LostFocus}"/>
+              <TextBlock Text="TASK *"/>
+              <TextBox Text="{Binding NewEntry.TaskName, UpdateSourceTrigger=LostFocus}"/>
+            </StackPanel>
 
-      <!-- schedules -->
-      <Grid Grid.Column="2">
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto"/>
-          <RowDefinition/>
-          <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Text="SERVICE SCHEDULES (interval-based)"
-                   FontWeight="Bold" Margin="0,0,0,6"/>
-        <DataGrid Grid.Row="1" ItemsSource="{Binding Schedules}"
-                  AutoGenerateColumns="False" CanUserAddRows="False"
-                  FontSize="13"
-                  AlternatingRowBackground="#16161D"
-                  Background="#101017" RowBackground="#101017"
-                  Foreground="#EDEDF2" BorderBrush="{StaticResource EdgeLine}"
-                  GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,12,0">
+              <TextBlock Text="WORK PERFORMED BY"/>
+              <ComboBox ItemsSource="{Binding WhoOptions}"
+                        SelectedItem="{Binding NewEntry.WorkPerformedBy}"/>
+              <TextBlock Text="SHOP (if taken in)"/>
+              <ComboBox ItemsSource="{Binding Shops}" DisplayMemberPath="Name"
+                        SelectedValuePath="Id"
+                        SelectedValue="{Binding NewEntry.ShopId}"/>
+              <TextBlock Text="COST"/>
+              <TextBox Text="{Binding NewEntry.Cost, UpdateSourceTrigger=LostFocus}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="0" Grid.Column="2">
+              <TextBlock Text="DESCRIPTION"/>
+              <TextBox Text="{Binding NewEntry.Description, UpdateSourceTrigger=LostFocus}"/>
+              <TextBlock Text="NOTES"/>
+              <TextBox Text="{Binding NewEntry.Notes, UpdateSourceTrigger=LostFocus}"/>
+              <TextBlock Text="HOURS SPENT"/>
+              <TextBox Text="{Binding NewEntry.HoursSpent, UpdateSourceTrigger=LostFocus}"/>
+            </StackPanel>
+
+            <Button Grid.Row="0" Grid.Column="3" Content="LOG IT" Width="110" Height="34"
+                    VerticalAlignment="Bottom" Margin="12,0,0,0"
+                    Background="{StaticResource CorseRed}" Foreground="White"
+                    BorderThickness="0" FontWeight="Bold"
+                    Command="{Binding AddEntryCommand}"/>
+            <Button x:Name="CancelEditButton" Grid.Row="1" Grid.Column="3" Content="CANCEL EDIT"
+                    Width="110" Height="30" Margin="12,8,0,0"
+                    Background="{StaticResource CarbonPanel}"
+                    Foreground="{StaticResource CorseRed}"
+                    BorderBrush="{StaticResource EdgeLine}"
+                    Command="{Binding CancelEditCommand}"/>
+          </Grid>
+
+          <!-- PARTS USED THIS VISIT (staging list) -->
+          <Border Background="#101017" BorderBrush="{StaticResource EdgeLine}"
+        BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,12,0,0">
+            <StackPanel>
+              <TextBlock Text="PARTS USED THIS VISIT" FontWeight="Bold" Margin="0,0,0,6"/>
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <ComboBox x:Name="StagedPartPicker" Width="230"
+                          ItemsSource="{Binding Parts}" DisplayMemberPath="Name"
+                          SelectedItem="{Binding SelectedPart}"/>
+                <TextBox Width="55" Margin="10,0,0,0"
+                         Text="{Binding StagedQty, UpdateSourceTrigger=LostFocus}"/>
+                <Button Content="＋ STAGE PART" Width="115" Height="30" Margin="10,0,0,0"
+                        Background="{StaticResource CorseRed}" Foreground="White"
+                        BorderThickness="0" FontWeight="Bold"
+                        Command="{Binding StagePartCommand}"/>
+                <Button Content="ATTACH TO SELECTED LOG" Width="175" Height="30" Margin="10,0,0,0"
+                        Background="{StaticResource BorgGreen}" Foreground="White"
+                        BorderThickness="0" FontWeight="Bold"
+                        Command="{Binding AttachPartsCommand}"/>
+              </StackPanel>
+              <DataGrid x:Name="StagedGrid" ItemsSource="{Binding StagedParts}"
+                        AutoGenerateColumns="False" CanUserAddRows="False"
+                        FontSize="12" MinHeight="60" MaxHeight="160"
+                        Background="Transparent" RowBackground="#101017"
+                        Foreground="#EDEDF2" BorderBrush="{StaticResource EdgeLine}"
+                        GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Part" Width="200"
+                      Binding="{Binding PartName}" IsReadOnly="True"/>
+                  <DataGridTextColumn Header="Qty" Width="60"
+                      Binding="{Binding Quantity, UpdateSourceTrigger=LostFocus}"/>
+                  <DataGridTextColumn Header="Stock check" Width="*"
+                      Binding="{Binding Summary}" IsReadOnly="True">
+                    <DataGridTextColumn.ElementStyle>
+                      <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding HasEnoughStock}" Value="False">
+                            <Setter Property="Foreground" Value="#E10600"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </DataGridTextColumn.ElementStyle>
+                  </DataGridTextColumn>
+                  <DataGridTemplateColumn Header="" Width="90">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Button Content="REMOVE" Height="24" FontSize="11"
+                                Background="{StaticResource CarbonPanel}"
+                                Foreground="{StaticResource CorseRed}"
+                                BorderBrush="{StaticResource EdgeLine}"
+                                Click="RemoveStaged_Click"/>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+              <TextBlock Text="(Parts commit with LOG IT — or stage them, click a history row, and ATTACH them to an existing log.)"
+                         FontSize="11" Foreground="#8A8A99" Margin="0,8,0,0"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- row 2: history header + edit/delete -->
+      <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,6">
+        <TextBlock Text="HISTORY" FontWeight="Bold" VerticalAlignment="Center"/>
+        <Button Content="EDIT" Width="70" Height="28" Margin="20,0,8,0"
+                Background="{StaticResource CarbonPanel}"
+                Foreground="{StaticResource CheckeredWhite}"
+                BorderBrush="{StaticResource EdgeLine}"
+                Command="{Binding LoadForEditCommand}"/>
+        <Button Content="DELETE LOG" Width="100" Height="28"
+                Background="{StaticResource CarbonPanel}"
+                Foreground="{StaticResource CorseRed}"
+                BorderBrush="{StaticResource EdgeLine}"
+                Command="{Binding DeleteLogCommand}"/>
+        <TextBlock Text="(click a row first — or right-click any row for the same options)"
+                   FontSize="11" Foreground="#8A8A99" VerticalAlignment="Center" Margin="12,0,0,0"/>
+      </StackPanel>
+
+      <!-- row 3: history + schedules panes -->
+      <Grid Grid.Row="3" MinHeight="240">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="3*"/>
+          <ColumnDefinition Width="10"/>
+          <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <DataGrid Grid.Column="0" x:Name="HistoryGrid" ItemsSource="{Binding Logs}"
+          AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+          FontSize="13"
+          Background="#101017" RowBackground="#101017"
+          AlternatingRowBackground="#16161D"
+          Foreground="#EDEDF2" BorderBrush="{StaticResource EdgeLine}"
+          GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+          SelectionChanged="HistoryGrid_SelectionChanged">
+          <DataGrid.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="EDIT this log" Click="EditLogMenu_Click"/>
+              <MenuItem Header="DELETE this log (its parts return to stock)" Click="DeleteLogMenu_Click"/>
+            </ContextMenu>
+          </DataGrid.ContextMenu>
           <DataGrid.Columns>
-            <DataGridTextColumn Header="Task (match log task names)" Width="170"
-                Binding="{Binding TaskName, UpdateSourceTrigger=LostFocus}"/>
-            <DataGridTextColumn Header="Every (mi/km)" Width="90"
-                Binding="{Binding IntervalDistance, UpdateSourceTrigger=LostFocus}"/>
-            <DataGridTextColumn Header="Every (months)" Width="90"
-                Binding="{Binding IntervalMonths, UpdateSourceTrigger=LostFocus}"/>
+            <DataGridTextColumn Header="Date" Width="80"
+                Binding="{Binding Date, StringFormat=d}"/>
+            <DataGridTextColumn Header="Odo" Width="60"
+                Binding="{Binding Odometer}"/>
+            <DataGridTextColumn Header="Task" Width="150"
+                Binding="{Binding TaskName}"/>
+            <DataGridTextColumn Header="By" Width="55"
+                Binding="{Binding WorkPerformedBy}"/>
+            <DataGridTextColumn Header="Cost" Width="75"
+                Binding="{Binding Cost, StringFormat=C}"/>
+            <DataGridTextColumn Header="Parts used" Width="170"
+                Binding="{Binding PartsSummary}">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Foreground" Value="#8A8A99"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding HasParts}" Value="True">
+                      <Setter Property="Foreground" Value="{StaticResource CheckeredWhite}"/>
+                      <Setter Property="FontWeight" Value="Bold"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn Header="Description" Width="*"
+                Binding="{Binding Description}"/>
           </DataGrid.Columns>
         </DataGrid>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,0">
-          <Button Content="＋ ADD" Width="70" Height="30" Margin="0,0,8,0"
-                  Background="{StaticResource CorseRed}" Foreground="White"
-                  BorderThickness="0" FontWeight="Bold"
-                  Command="{Binding AddScheduleCommand}"/>
-          <Button Content="SAVE" Width="70" Height="30"
-                  Background="{StaticResource BorgGreen}" Foreground="White"
-                  BorderThickness="0" FontWeight="Bold"
-                  Command="{Binding SaveSchedulesCommand}"/>
-        </StackPanel>
+
+        <!-- schedules -->
+        <Grid Grid.Column="2">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="SERVICE SCHEDULES (interval-based)"
+                     FontWeight="Bold" Margin="0,0,0,6"/>
+          <DataGrid Grid.Row="1" ItemsSource="{Binding Schedules}"
+                    AutoGenerateColumns="False" CanUserAddRows="False"
+                    FontSize="13"
+                    Background="#101017" RowBackground="#101017"
+                    Foreground="#EDEDF2" BorderBrush="{StaticResource EdgeLine}"
+                    GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Task" Width="130"
+                  Binding="{Binding TaskName, UpdateSourceTrigger=LostFocus}"/>
+              <DataGridTextColumn Header="Every (mi/km)" Width="90"
+                  Binding="{Binding IntervalDistance, UpdateSourceTrigger=LostFocus}"/>
+              <DataGridTextColumn Header="Every (months)" Width="90"
+                  Binding="{Binding IntervalMonths, UpdateSourceTrigger=LostFocus}"/>
+                            <DataGridTemplateColumn Header="" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="✕ REMOVE" Height="24" FontSize="11"
+                            Background="{StaticResource CarbonPanel}"
+                            Foreground="{StaticResource CorseRed}"
+                            BorderBrush="{StaticResource EdgeLine}"
+                            Click="RemoveSchedule_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+          </DataGrid>
+          <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Content="＋ ADD" Width="70" Height="30" Margin="0,0,8,0"
+                    Background="{StaticResource CorseRed}" Foreground="White"
+                    BorderThickness="0" FontWeight="Bold"
+                    Command="{Binding AddScheduleCommand}"/>
+            <Button Content="SAVE" Width="70" Height="30"
+                    Background="{StaticResource BorgGreen}" Foreground="White"
+                    BorderThickness="0" FontWeight="Bold"
+                    Command="{Binding SaveSchedulesCommand}"/>
+          </StackPanel>
+        </Grid>
       </Grid>
+
+      <!-- row 4: shops expander -->
+      <Expander Grid.Row="4" Header="SHOPS" FontWeight="Bold" Margin="0,14,0,0"
+                Foreground="{StaticResource CheckeredWhite}"
+                Background="Transparent" BorderBrush="{StaticResource EdgeLine}">
+        <Border Background="{StaticResource CarbonPanel}"
+                BorderBrush="{StaticResource EdgeLine}" BorderThickness="0,1,1,1"
+                CornerRadius="0,0,6,6" Padding="12" Margin="0,6,0,0">
+          <StackPanel>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="2*"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock Text="NAME *"/>
+                <TextBox Text="{Binding CurrentShop.Name, UpdateSourceTrigger=LostFocus}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                <TextBlock Text="PHONE"/>
+                <TextBox Text="{Binding CurrentShop.Phone, UpdateSourceTrigger=LostFocus}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Margin="0,0,12,0">
+                <TextBlock Text="CITY"/>
+                <TextBox Text="{Binding CurrentShop.City, UpdateSourceTrigger=LostFocus}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="3">
+                <TextBlock Text="NOTES"/>
+                <TextBox Text="{Binding CurrentShop.Notes, UpdateSourceTrigger=LostFocus}"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+              <Button Content="＋ NEW SHOP" Width="110" Height="30" Margin="0,0,10,0"
+                      Background="{StaticResource CorseRed}" Foreground="White"
+                      BorderThickness="0" FontWeight="Bold"
+                      Command="{Binding NewShopCommand}"/>
+              <Button Content="SAVE SHOP" Width="110" Height="30" Margin="0,0,10,0"
+                      Background="{StaticResource BorgGreen}" Foreground="White"
+                      BorderThickness="0" FontWeight="Bold"
+                      Command="{Binding SaveShopCommand}"/>
+              <Button Content="DELETE SHOP" Width="110" Height="30"
+                      Background="{StaticResource CarbonPanel}"
+                      Foreground="{StaticResource CorseRed}"
+                      BorderBrush="{StaticResource EdgeLine}"
+                      Command="{Binding DeleteShopCommand}"/>
+              <ListBox x:Name="ShopsList" Width="240" Margin="20,0,0,0"
+                       ItemsSource="{Binding Shops}" DisplayMemberPath="Name"
+                       Background="#101017" BorderBrush="{StaticResource EdgeLine}"
+                       Foreground="{StaticResource CheckeredWhite}"
+                       SelectionChanged="ShopsList_SelectionChanged"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Expander>
     </Grid>
-  </Grid>
+  </ScrollViewer>
 </UserControl>

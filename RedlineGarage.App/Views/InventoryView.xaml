@@ -13,8 +13,9 @@
               Background="{StaticResource CorseRed}" Foreground="White"
               BorderThickness="0" FontWeight="Bold"
               Command="{Binding NewPartCommand}"/>
-            <TextBlock Text="Click a row to edit it below. RED qty = below minimum."
-                 VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <TextBlock Text="{Binding StatusMessage}" FontSize="12"
+                 VerticalAlignment="Center" Margin="12,0,0,0"
+                 Foreground="{StaticResource CheckeredWhite}" TextWrapping="Wrap"/>            
         </StackPanel>
 
         <DataGrid Grid.Row="1" x:Name="PartsGrid" ItemsSource="{Binding Parts}"
@@ -97,7 +98,7 @@
 
                     <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,0">
                         <TextBlock Text="QUANTITY ON HAND"/>
-                        <TextBox Text="{Binding QuantityOnHand, UpdateSourceTrigger=LostFocus}" IsReadOnly="True"/>
+                        <TextBox Text="{Binding QuantityOnHand, UpdateSourceTrigger=LostFocus}" IsReadOnly="{Binding Id, Converter={StaticResource QtyReadOnlyConverter}}"/>
                     </StackPanel>
                     <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,12,0">
                         <TextBlock Text="MINIMUM (low-stock line)"/>
@@ -136,26 +137,41 @@
 
                 <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                     <Button Content="− CONSUME 1" Width="110" Height="32" Margin="0,0,10,0"
-                            Background="{StaticResource CorseRed}" Foreground="White"
-                            BorderThickness="0" FontWeight="Bold"
-                            Command="{Binding DataContext.ConsumeCommand,
-                                    RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                  Background="{StaticResource CorseRed}" Foreground="White"
+                  BorderThickness="0" FontWeight="Bold"
+                  Command="{Binding DataContext.ConsumeCommand,
+                      RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                     <Button Content="＋ RESTOCK 1" Width="110" Height="32" Margin="0,0,10,0"
-                            Background="{StaticResource BorgGreen}" Foreground="White"
-                            BorderThickness="0" FontWeight="Bold"
-                            Command="{Binding DataContext.RestockCommand,
-                                    RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                  Background="{StaticResource BorgGreen}" Foreground="White"
+                  BorderThickness="0" FontWeight="Bold"
+                  Command="{Binding DataContext.RestockCommand,
+                      RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                     <Button Content="SAVE PART" Width="110" Height="32" Margin="0,0,10,0"
-                            Background="{StaticResource CarbonPanel}"
-                            Foreground="{StaticResource CheckeredWhite}"
-                            BorderBrush="{StaticResource EdgeLine}" FontWeight="Bold"
-                            Command="{Binding DataContext.SaveCommand,
-                                    RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                  Background="{StaticResource CarbonPanel}"
+                  Foreground="{StaticResource CheckeredWhite}"
+                  BorderBrush="{StaticResource EdgeLine}" FontWeight="Bold"
+                  Command="{Binding DataContext.SaveCommand,
+                      RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                     <Button Content="DELETE PART" Width="110" Height="32" Margin="0,0,10,0"
-                            Background="{StaticResource CorseRed}" Foreground="White"
-                            BorderThickness="0" FontWeight="Bold"
-                            Command="{Binding DataContext.DeletePartCommand,
-                                    RelativeSource={RelativeSource AncestorType=UserControl}}"/>    
+                  Background="{StaticResource CarbonPanel}"
+                  Foreground="{StaticResource CorseRed}"
+                  BorderBrush="{StaticResource EdgeLine}" FontWeight="Bold"
+                  Click="DeletePart_Click"/>
+                    <TextBlock Text="ADJUST QTY:" VerticalAlignment="Center" Margin="14,0,6,0"/>
+                    <TextBox Width="60" VerticalAlignment="Center"
+                   Text="{Binding DataContext.AdjustQty,
+                       RelativeSource={RelativeSource AncestorType=UserControl},
+                       UpdateSourceTrigger=LostFocus}"/>
+                    <Button Content="RESTOCK N" Width="100" Height="32" Margin="8,0,0,0"
+                  Background="{StaticResource BorgGreen}" Foreground="White"
+                  BorderThickness="0" FontWeight="Bold"
+                  Command="{Binding DataContext.RestockQtyCommand,
+                      RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                    <Button Content="CONSUME N" Width="100" Height="32" Margin="8,0,0,0"
+                  Background="{StaticResource CorseRed}" Foreground="White"
+                  BorderThickness="0" FontWeight="Bold"
+                  Command="{Binding DataContext.ConsumeQtyCommand,
+                      RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                 </StackPanel>
             </StackPanel>
         </Border>
