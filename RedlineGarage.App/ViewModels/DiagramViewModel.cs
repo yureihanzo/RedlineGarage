@@ -125,6 +125,20 @@ public class DiagramViewModel : INotifyPropertyChanged
             : $"{Pins.Count} pin(s). Click one to select it.";
     }
 
+    // tab-refresh entry point (called by the view's Refresh): refills the bike
+    // list — bikes created after startup appear (fresh-DB fix) — WITHOUT
+    // touching the selection path. Re-picks the previously selected bike.
+    public void Reload()
+    {
+        int keepBikeId = SelectedBike?.Id ?? 0;
+        Bikes.Clear();
+        using var bikesDb = new GarageDbContext();
+        foreach (var b in bikesDb.Motorcycles.Where(b => b.IsActive))
+            Bikes.Add(b);
+        SelectedBike = Bikes.FirstOrDefault(b => b.Id == keepBikeId);
+        LoadAll();
+    }
+
     // called by the view after the user clicks the photo in PIN MODE
     public void AddPin(double xPercent, double yPercent)
     {

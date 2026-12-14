@@ -48,6 +48,20 @@ public class SpecsViewModel
         LoadSpecs();
     }
 
+    // tab-refresh entry point (IRefreshable) — re-query so bikes created after
+    // startup appear in the picker (fresh-DB test finding, v1.0.0). Re-picks the
+    // previously selected bike and reloads its specs.
+    public void Reload()
+    {
+        int keepId = SelectedBike?.Id ?? 0;
+        Bikes.Clear();
+        using var db = new GarageDbContext();
+        foreach (var b in db.Motorcycles.Where(b => b.IsActive))
+            Bikes.Add(b);
+        SelectedBike = Bikes.FirstOrDefault(b => b.Id == keepId);
+        LoadSpecs();
+    }
+
     private void LoadSpecs()
     {
         Specs.Clear();

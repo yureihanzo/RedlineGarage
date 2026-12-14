@@ -13,19 +13,17 @@ public partial class SpecsView : UserControl, IRefreshable
     {
         InitializeComponent();
         DataContext = _vm;
-        Loaded += SpecsView_Loaded;
     }
 
-    // WPF bug workaround: grouped views can lose XAML-defined column
-    // widths on first measure. Reset + re-apply each width after load.
-    private void SpecsView_Loaded(object sender, RoutedEventArgs e)
+    public void Refresh()
     {
-        foreach (var col in SpecsGrid.Columns)
-        {
-            var w = col.Width;
-            col.Width = new DataGridLength(0, DataGridLengthUnitType.Pixel);
-            col.Width = w;
-        }
+        _vm.Reload();
+
+        // re-point the combo at the re-picked instance — the VM has no
+        // change-notification, so the picker won't follow on its own.
+        // This fires SelectionChanged, which calls SelectBike → LoadSpecs.
+        if (_vm.SelectedBike != null)
+            BikePicker.SelectedItem = _vm.SelectedBike;
     }
 
     private void BikePicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -37,10 +35,5 @@ public partial class SpecsView : UserControl, IRefreshable
     private void SpecsGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         _vm.SelectedSpec = SpecsGrid.SelectedItem as SpecEntry;
-    }
-
-    public void Refresh()
-    {
-        if (BikePicker.SelectedItem is Motorcycle bike) _vm.SelectBike(bike);
     }
 }

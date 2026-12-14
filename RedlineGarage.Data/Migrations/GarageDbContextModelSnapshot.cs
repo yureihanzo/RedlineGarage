@@ -216,6 +216,9 @@ namespace RedlineGarage.Data.Migrations
                     b.Property<int>("QuantityUsed")
                         .HasColumnType("int");
 
+                    b.Property<decimal?>("UnitCostAtTime")
+                        .HasColumnType("decimal(18,2)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("PartId");

@@ -66,6 +66,10 @@ public class InventoryViewModel : INotifyPropertyChanged
 
     public void Load()
     {
+        // capture the selection BEFORE the churn — grid SelectionChanged can
+        // transiently null SelectedPart while ItemsSource rebuilds
+        int keepId = SelectedPart?.Id ?? 0;
+
         Parts.Clear();
         Locations.Clear();
         using var db = new GarageDbContext();
@@ -75,14 +79,11 @@ public class InventoryViewModel : INotifyPropertyChanged
         foreach (var loc in db.StorageLocations.OrderBy(l => l.Cabinet).ThenBy(l => l.Shelf))
             Locations.Add(loc);
 
-        // re-pick the previously selected part from the FRESH collection so the
-        // detail pane can never show a stale quantity after stock changed elsewhere
-        // (e.g. consumed on the MAINTENANCE tab). Id 0 = brand-new unsaved part
-        // being typed — leave the form alone in that case.
-        if (SelectedPart != null && SelectedPart.Id != 0)
+        // re-pick from the FRESH collection (Id 0 = brand-new unsaved part —
+        // leave the form alone in that case)
+        if (keepId != 0)
         {
-            int id = SelectedPart.Id;
-            SelectedPart = Parts.FirstOrDefault(p => p.Id == id);
+            SelectedPart = Parts.FirstOrDefault(p => p.Id == keepId);
             OnPropertyChanged(nameof(SelectedPart));
         }
     }
@@ -104,7 +105,7 @@ public class InventoryViewModel : INotifyPropertyChanged
             return;
         }
 
-        // duplicate part-number guard (existing behavior, now with feedback)
+        // duplicate part-number guard
         if (!string.IsNullOrWhiteSpace(SelectedPart.PartNumber))
         {
             using (var checkDb = new GarageDbContext())
@@ -133,23 +134,27 @@ public class InventoryViewModel : INotifyPropertyChanged
             db.Parts.Update(SelectedPart);
         db.SaveChanges();
 
-        // NEW part with typed initial stock → ledger row so stock history is
-        // complete from the part's birth ("reconstructible from the ledger" rule)
+        // NEW part with typed initial stock → ledger row ("reconstructible from
+        // the ledger" rule) — ONE block, WITH the v1.0.0 snapshot
         if (isNew && initialQty > 0)
         {
             db.PartUsages.Add(new PartUsage
             {
-                PartId = SelectedPart.Id,
-                QuantityUsed = initialQty,          // signed: restock/initial
+                PartId = SelectedPart.Id,         // real Id — set by the save above
+                QuantityUsed = initialQty,
                 DateUsed = DateTime.Today,
+                UnitCostAtTime = SelectedPart.UnitCost,
                 Notes = "initial stock"
             });
             db.SaveChanges();
         }
 
+        // capture display values BEFORE the refresh; Load() is the last act
+        string partName = SelectedPart.Name;
         StatusMessage = isNew
-            ? $"Saved \"{SelectedPart.Name}\"{(initialQty > 0 ? $" (initial stock {initialQty})" : "")}."
-            : $"Saved changes to \"{SelectedPart.Name}\".";
+            ? $"Saved \"{partName}\"{(initialQty > 0 ? $" (initial stock {initialQty})" : "")}."
+            : $"Saved changes to \"{partName}\".";
+
         Load();
     }
 
@@ -219,6 +224,7 @@ public class InventoryViewModel : INotifyPropertyChanged
             PartId = part.Id,
             QuantityUsed = direction,
             MotorcycleId = null,                            // ad-hoc: no bike/log
+            UnitCostAtTime = part.UnitCost,
             Notes = $"manual {kind}"
         });
         db.SaveChanges();
@@ -258,6 +264,7 @@ public class InventoryViewModel : INotifyPropertyChanged
             PartId = part.Id,
             QuantityUsed = direction * qty,
             MotorcycleId = null,                            // ad-hoc: no bike/log/project
+            UnitCostAtTime = part.UnitCost,
             Notes = $"bulk {kind} (×{qty})"
         });
         db.SaveChanges();

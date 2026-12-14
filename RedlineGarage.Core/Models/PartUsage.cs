@@ -13,4 +13,5 @@ public class PartUsage
 
     public Part Part { get; set; } = null!;
     public Project? Project { get; set; }
+    public decimal? UnitCostAtTime { get; set; }   // cost snapshot when the row was written
 }

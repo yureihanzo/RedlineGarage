@@ -140,7 +140,7 @@ public class ProjectsViewModel : INotifyPropertyChanged
         {
             Usages.Add(u);
             // consumed rows are negative; returns are positive and cancel cost naturally
-            spent += -u.QuantityUsed * (u.Part?.UnitCost ?? 0);
+            spent += -u.QuantityUsed * (u.UnitCostAtTime ?? u.Part?.UnitCost ?? 0);
         }
         SpentSoFar = spent;
         if (SelectedProject.Budget.HasValue)
@@ -288,6 +288,7 @@ public class ProjectsViewModel : INotifyPropertyChanged
             ProjectId = SelectedProject.Id,
             QuantityUsed = direction * qty,
             DateUsed = DateTime.Today,
+            UnitCostAtTime = part.UnitCost,
             Notes = $"{verb} project “{SelectedProject.Title}”"
         });
         db.SaveChanges();

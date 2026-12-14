@@ -18,6 +18,7 @@ public partial class DiagramView : UserControl, IRefreshable
     private readonly DiagramViewModel _vm = new();
     private bool _pinMode;
     private bool _suppressPinEvents;      // guard while redrawing pins in code
+    private bool _suppressBikeEvents;    // guard while the view re-points the picker
 
     // aspect ratio (width / height) of the current background:
     // the photo's PixelWidth/PixelHeight, or 800/600 for the silhouette
@@ -36,14 +37,18 @@ public partial class DiagramView : UserControl, IRefreshable
 
     public void Refresh()
     {
-        _vm.LoadAll();
+        _vm.Reload();
+        // re-point the combo at the re-picked fresh instance; suppressed so
+        // the re-point doesn't re-fire SelectBike (no churn loop)
+        _suppressBikeEvents = true;
+        BikePicker.SelectedItem = _vm.SelectedBike;
+        _suppressBikeEvents = false;
         RedrawDiagram();
     }
 
-    // ---- bike selection ----
-
     private void BikePicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (_suppressBikeEvents) return;
         if (BikePicker.SelectedItem is Motorcycle bike)
         {
             _vm.SelectBike(bike);
