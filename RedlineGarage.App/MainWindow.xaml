@@ -1,7 +1,7 @@
 ﻿<Window x:Class="RedlineGarage.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:views="clr-namespace:RedlineGarage.Views"
+        xmlns:views="clr-namespace:RedlineGarage.Views"        
         Title="{Binding AppTitle, FallbackValue='Redline Garage'}"
         WindowState="Maximized"
         MinWidth="1000" MinHeight="650"
@@ -23,7 +23,7 @@
                 <TextBlock Text="{Binding AppTitle, FallbackValue='SIMS CORSE'}"
                            FontSize="18" FontWeight="Bold"
                            Foreground="{StaticResource CheckeredWhite}"/>
-                <TextBlock Text="  v0.8.0" FontSize="12" VerticalAlignment="Bottom"
+                <TextBlock Text="  v0.9.0" FontSize="12" VerticalAlignment="Bottom"
                            Foreground="{StaticResource CorseRed}"/>
             </StackPanel>
         </Border>
@@ -58,6 +58,6 @@
                 BorderBrush="{StaticResource EdgeLine}" BorderThickness="0,1,0,0">
             <TextBlock Text="DB: LOCAL SQL SERVER · CONNECTED" FontSize="11"
                        Foreground="#8A8A99" Margin="14,0" VerticalAlignment="Center"/>
-        </Border>
+        </Border>        
     </Grid>
 </Window>
